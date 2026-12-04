@@ -40,7 +40,7 @@
         '質問', '二つ', 'これから', 'すぐ', '信じ', '覚える', 'ご飯', '頑張り', 'なんで', '自己', 'もしかして', '分から',
         'お腹', '終わり', '頑張れ', '頑張ら', 'よっ', 'もっと', 'はね', '使う', 'ならん', 'おら', 'ください', 'かっこいい',
         'ぜひ', 'わかり', '内容', '読ん', '疲れ', '好き', '違う', 'しよ', '初めて', 'お金', 'こん', 'とても', 'れれ',
-        'いろいろ', 'いえ', 'まず', '皆さん', 'ちゃん', 'OK', 'よろしく', '日本語', 'うっ', '食べ物', 'ああ', '日本人', '白い', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '']);
+        'いろいろ', 'いえ', 'まず', '皆さん', 'ちゃん', 'OK', 'よろしく', '日本語', 'うっ', '食べ物', 'ああ', '日本人', '白い', '能力', 'オカルン', 'アイラ', 'ジブン', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '']);
 
     const BLACK_LISTED_WORDS = new Set([
         '映る', '', '', '', '', '',
@@ -812,6 +812,19 @@
                 font-size: 2rem;
             }
 
+            .player-timedtext-text-container > span > span {
+                visibility: hidden;
+            }
+            
+            .player-timedtext-text-container > span > span > ruby {
+                font-size: 0.2rem;
+            }
+
+            .player-timedtext-text-container > span > span > ruby > rt {
+                font-size: 4.5rem;
+                visibility: visible;
+            }
+
             #video-current-sub ruby {
                 color: transparent;
                 font-size: 0.2rem;
@@ -1400,7 +1413,9 @@
         for (let i = 0, len = tokens.length; i < len; ++i) {
             const token = tokens[i];
             let isCaption = false;
-            if (window.location.hostname.includes('videos.com')) {
+            if (window.location.hostname.includes('netflix.com')) {
+                isCaption = node.parentNode?.matches?.('.player-timedtext-text-container > span > span') || false;
+            } else if (window.location.hostname.includes('videos.com')) {
                 const parentNode = node.parentNode;
                 if (parentNode) {
                     if (parentNode.parentNode?.classList?.value === 'text sub-style-outline' && parentNode.nodeName === 'SPAN') {
@@ -1508,6 +1523,9 @@
                         toastGroup
                     );
                 } else {
+                    // const captionText = node.parentNode?.cloneNode(true);
+                    // captionText?.querySelectorAll('rt').forEach(rt => rt.remove());
+                    // console.log('@@@ Translating', word, captionText?.textContent);
                     googleTranslate('ja', targetLang, word)
                         .then((meaning) => {
 
@@ -1603,6 +1621,9 @@
                 }
                 const nextWord = ((tokens[i + 1] || {}).surface_form || '');
                 const needSwitch = isASingleKanji || isNani;
+                // if (needSwitch) {
+                //     console.log('@@@ Switching pronunciation for', token.surface_form, 'from', token.pronunciation, 'to', pitchAccentCache[token.surface_form]);
+                // }
                 const baseCase = (!needSwitch && pitchAccentCache[token.surface_form]) || japanese.romanize(
                     includesKana(token.pronunciation) ? token.pronunciation : token.surface_form
                 );
