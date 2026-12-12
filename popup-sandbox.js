@@ -504,6 +504,39 @@ Vue.createApp({
                     alert(`Error exporting pitch accent data: ${err.message}`);
                     console.error('Export error:', err);
                 }
+            } else if (message.type === 'export-translated-words-result') {
+                try {
+                    const content = message.content;
+                    if (content && typeof content === 'object' && content.downloadedByHost) {
+                        alert(`Exported ${content.entryCount || 0} words to translatedWords.txt`);
+                        return;
+                    }
+
+                    const words = Array.isArray(content) ? content : [];
+                    if (words.length === 0) {
+                        alert('No translated words to export.');
+                        return;
+                    }
+
+                    const blob = new Blob([words.join('\n')], { type: 'text/plain;charset=utf-8' });
+                    const objUrl = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = objUrl;
+                    a.download = 'translatedWords.txt';
+                    a.style.display = 'none';
+                    document.body.appendChild(a);
+                    setTimeout(() => {
+                        a.click();
+                        setTimeout(() => {
+                            document.body.removeChild(a);
+                            URL.revokeObjectURL(objUrl);
+                            alert(`Successfully exported ${words.length} words to translatedWords.txt`);
+                        }, 300);
+                    }, 100);
+                } catch (err) {
+                    alert(`Error exporting translated words: ${err.message}`);
+                    console.error('Translated words export error:', err);
+                }
             }
         });
 

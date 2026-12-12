@@ -208,6 +208,29 @@
                         postMessage('export-kanji-additional-result', cache);
                     }
                 });
+                chrome.storage.local.get('translatedWords', function (result) {
+                    const words = Object.keys(result.translatedWords || {});
+                    const entryCount = words.length;
+                    if (entryCount === 0) {
+                        postMessage('export-translated-words-result', words);
+                        return;
+                    }
+                    const blob = new Blob([words.join('\n')], { type: 'text/plain;charset=utf-8' });
+                    try {
+                        const objUrl = URL.createObjectURL(blob);
+                        if (chrome && chrome.downloads && typeof chrome.downloads.download === 'function') {
+                            chrome.downloads.download({ url: objUrl, filename: 'translatedWords.txt' }, function () {
+                                setTimeout(() => URL.revokeObjectURL(objUrl), 1000);
+                                postMessage('export-translated-words-result', { downloadedByHost: true, entryCount });
+                            });
+                        } else {
+                            postMessage('export-translated-words-result', words);
+                        }
+                    } catch (err) {
+                        console.error('Download failed in popup, falling back to sandbox:', err);
+                        postMessage('export-translated-words-result', words);
+                    }
+                });
             }
                 break;
         }
