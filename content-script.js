@@ -803,7 +803,7 @@
             [class^="css-"][class*="--DivVideoClosedCaption"] > ruby > rt {
                 font-size: 3rem !important;
             }
-
+            
             .subtitles > .text.sub-style-outline ruby {
                 font-size: 0.2rem;
             }
@@ -884,6 +884,10 @@
             }
 
             .live-room-container [data-e2e="gift-container"] {
+                display: none !important;
+            }
+
+            div[data-e2e="sponsored-tag"] {
                 display: none !important;
             }
 
@@ -1314,13 +1318,6 @@
         return includesKana(text) || includesKanji(text);
     }
 
-    function addJapaneseTokenToStorage(accent) {
-        chrome.storage.local.get(['japaneseToken'], function (result) {
-            const japaneseToken = typeof result.japaneseToken === 'string' ? result.japaneseToken : '';
-            chrome.storage.local.set({ japaneseToken: japaneseToken + accent + ';' });
-        });
-    }
-
     // ============== check is page chinese ==============
     let isPageChinese = false;
     if (document.documentElement.lang.includes('zh')) {
@@ -1616,9 +1613,6 @@
                 willShowToast && dom.classList.add(`color-${highlightClass}`);
                 dom.appendChild(document.createTextNode(token.surface_form));
                 const rt = document.createElement('rt');
-                if (pitchAccentCache[token.surface_form] && includesJapanese(pitchAccentCache[token.surface_form])) {
-                    addJapaneseTokenToStorage(pitchAccentCache[token.surface_form]);
-                }
                 const nextWord = ((tokens[i + 1] || {}).surface_form || '');
                 const needSwitch = isASingleKanji || isNani;
                 // if (needSwitch) {
