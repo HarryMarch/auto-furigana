@@ -35,8 +35,8 @@
         '食べ', '行っ', '言っ', '思っ', '思う', '思い', '言わ', '言う', '言え', '行か', '行こ', '見え', '見える', '見せる', '見る', '見よ', '見れ', '答え', '使い', '飲ん', '切り', '分かっ', '忘れ', '待っ', '持っ', '来る', '教え', '話し', '感じ', '働く', '作っ', 'いく', 'やる', 'しい', 'いう', 'やっ', '食べる', 'どう', 'そう', 'さすが', 'そう', '本当に',
         'なっ', 'する', 'とん', 'いる', 'ある', 'すぎ', 'てる', 'わかる', 'できる', 'わから', 'できよ', '止め', 'やろ', 'とっ', 'やり', 'なる', 'でき', 'メガネ', 'たくさん', '一つ', '責任', 'あなた', 'チーム', '大丈夫', '休み', 'お願い', 'テニス', 'たち', 'です', 'ベトナム', 'アイスクリーム', '少し', '休む', 'から', '話す', 'よく', 'すぎる', '皆様', '話す', '答える', 'HAHA', 'あら',
         '話せる', 'しく', 'かも', 'あっ', 'わかっ', 'つい', 'ちょっと', 'こう', 'まあ', 'あんまり',
-        'やっぱり', 'もう', 'まだ', 'あり', 'つく', '困っ', 'いけ', 'あれ', '行き', '先週', 'ちゃんと',
-        '考える', '考え', 'やめ', 'なぜ', 'どうして', 'いい', 'かっ', 'けっ', 'いつも', '迷惑', 'さらに', '現在',
+        'やっぱり', 'もう', 'まだ', 'あり', 'つく', '困っ', 'いけ', 'あれ', '行き', '先週', 'ちゃんと', '!!', '!!〉', '!?', '!?　', '!?〉', '-（', 'now', '♪「', '）♪', '－！', '１つ', '２つ', 'ＳＫＫ', 'ＳＮＳ', 'ＵＦＯ', 'ＵＭＡ', '～!!', '～…', '～…！', '～　', '～」', '～！', '～？', '～～～', 'えっ', 'くっ', 'イッタ', 'イッター', 'カフェ', 'ガボボボボボ', 'ガラス', 'ノート', 'ハッ', 'ホント', '今年', '休ん', '休ま', '使え', '使える', '使っ', '使わ', '信じろ', '働い', '働か', '働き', '働け', '入り口', '分かり', '分かる', '分かん', '高い', '高く', '高め',
+        '考える', '考え', 'やめ', 'なぜ', 'どうして', 'いい', 'かっ', 'けっ', 'いつも', '迷惑', 'さらに', '現在', 'お前', 'お母さん', 'お父さん', 'お茶', 'お話', 'コーヒー', 'タイプ', 'タイマー', 'テレビ', '大き', '大きい', '大きく', '多い', '多く', '女の子', '姉さん', '姉ちゃん', '守る', '守っ', '彼氏', '知っ', '知り', '知る', '知ら', '社会', '立っ', '立た', '立ち', '笑え', '笑い声', '管理', '終わる', '終わっ', '続ける', '続け', '若い', '近く', '飲む', '飲み物', '飲みもの', '飲み', '頑張っ', '間違い', '間違っ', '長く', '野郎', '雰囲気',
         '質問', '二つ', 'これから', 'すぐ', '信じ', '覚える', 'ご飯', '頑張り', 'なんで', '自己', 'もしかして', '分から',
         'お腹', '終わり', '頑張れ', '頑張ら', 'よっ', 'もっと', 'はね', '使う', 'ならん', 'おら', 'ください', 'かっこいい',
         'ぜひ', 'わかり', '内容', '読ん', '疲れ', '好き', '違う', 'しよ', '初めて', 'お金', 'こん', 'とても', 'れれ',
@@ -424,7 +424,6 @@
         '良質': 'Bản chất tốt',
         '改良': 'Cải thiện, cải tiến',
         '道徳': 'Đạo đức',
-        '佐渡': '',
         '淡水': 'Nước ngọt',
         '冷淡': 'Thờ ơ, dửng dưng',
         '浜辺': 'Bãi biển, bờ biển',
@@ -632,7 +631,31 @@
         '起伏': 'Gợn sóng nhấp nhô chuyển động sóng',
         '汽車': 'Xe lửa tàu hỏa',
         '汽船': 'Thuyền máy, xuồng máy',
-        '帆船': 'Thuyền buồm.'
+        '帆船': 'Thuyền buồm.',
+        "集会": "Cuộc hội họp, buổi tụ họp",
+        "集合": "Tập hợp, tụ tập",
+        "重力": "Trọng lực, lực hấp dẫn",
+        "重症": "Bệnh nặng, tình trạng nghiêm trọng",
+        "野良": "Hoang, thả rông, không nuôi nhốt",
+        "靴下": "Tất, bít tất",
+        "預金": "Tiền gửi, tiền tiết kiệm",
+        "風前": "Trước gió; mong manh, sắp tắt",
+        "飛沫": "Giọt bắn, giọt nước bọt",
+        "食費": "Chi phí ăn uống",
+        "養子": "Con nuôi",
+        "高知": "Tỉnh/cố đô, thành phố Kochi",
+        "高等": "Cao cấp, bậc cao, giáo dục cao cấp",
+        "鬼畜": "Quỷ dữ, thú dữ; ác nhân, người vô nhân tính",
+        "鬼頭": "Họ Kito; đầu quỷ trong ngữ cảnh thần thoại",
+        "魅了": "Mê hoặc, say mê",
+        "魅力": "Sức hút, sức quyến rũ",
+        "魔力": "Ma lực, sức mạnh phép thuật",
+        "鼻歌": "Hát nhẩm, hát thầm",
+        "霊力": "Linh lực, sức mạnh tâm linh",
+        "霊媒": "Nhà ngoại cảm, người làm môi giới với linh hồn",
+        "霊感": "Năng lực ngoại cảm, cảm hứng, linh cảm",
+        "青年": "Thanh niên",
+        "佐渡": "Đảo Sado, thuộc tỉnh Niigata, Nhật Bản"
     }
 
     // ============== observe ==============
@@ -1434,7 +1457,7 @@
             const isAdjective = token.pos === "形容詞" && token.surface_form.length >= 2 && kanjiRegexp.test(token.surface_form[0]);
             const isVerb = token.pos === "動詞";
             const isValid = (isWhiteListedNoun
-                || isBlackListed || isAdverb || isVerb || isAdjective) && !COMMON_WORDS.has(token.surface_form) && Number.isNaN(Number(token.surface_form)) && token.surface_form.length >= 2;
+                || isBlackListed || isAdverb || isVerb || isAdjective) && !COMMON_WORDS.has(token.surface_form) && Number.isNaN(Number(token.surface_form)) && token.surface_form.length >= 2 && token.surface_form.length <= 15;
             const willShowToast = isCaption && isValid;
             const highlightClass = isVerb ? 'error' : highlightClasses[Math.floor(Math.random() * highlightClasses.length)];
             if (isSpecialCase && isValid) {
