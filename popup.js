@@ -208,14 +208,17 @@
                         postMessage('export-kanji-additional-result', cache);
                     }
                 });
-                chrome.storage.local.get('translatedWords', function (result) {
-                    const words = Object.keys(result.translatedWords || {});
+                chrome.storage.local.get(['translatedWords', 'pitchAccentCache', 'pitchAccentCacheAdditional'], function (result) {
+                    const translations = result.translatedWords || {};
+                    const pitchAccents = Object.assign({}, result.pitchAccentCache || {}, result.pitchAccentCacheAdditional || {});
+                    const words = Object.keys(translations);
                     const entryCount = words.length;
                     if (entryCount === 0) {
                         postMessage('export-translated-words-result', words);
                         return;
                     }
-                    const blob = new Blob([words.join('\n')], { type: 'text/plain;charset=utf-8' });
+                    const lines = words.map(word => `${word};${pitchAccents[word] || ''}`);
+                    const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
                     try {
                         const objUrl = URL.createObjectURL(blob);
                         if (chrome && chrome.downloads && typeof chrome.downloads.download === 'function') {
@@ -224,11 +227,11 @@
                                 postMessage('export-translated-words-result', { downloadedByHost: true, entryCount });
                             });
                         } else {
-                            postMessage('export-translated-words-result', words);
+                            postMessage('export-translated-words-result', lines);
                         }
                     } catch (err) {
                         console.error('Download failed in popup, falling back to sandbox:', err);
-                        postMessage('export-translated-words-result', words);
+                        postMessage('export-translated-words-result', lines);
                     }
                 });
             }
