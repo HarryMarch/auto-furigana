@@ -138,7 +138,8 @@
                         const pitchAccents = Object.assign({}, result.pitchAccentCache || {}, result.pitchAccentCacheAdditional || {});
                         const cards = Object.keys(translations).map(key => ({
                             front: key,
-                            back: translations[key],
+                            context: typeof translations[key] === 'string' ? '' : translations[key]?.context || '',
+                            back: typeof translations[key] === 'string' ? translations[key] : translations[key]?.meaning || '',
                             pitchAccent: pitchAccents[key] || ''
                         }));
                         latestContentScriptPromise.then(function (latestContentScript) {

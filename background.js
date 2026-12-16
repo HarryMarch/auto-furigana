@@ -166,13 +166,32 @@ chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
             }));
             return true;
         case 'save-translated-word': {
-            const { word, meaning } = message.content || {};
+            const { word, meaning, context } = message.content || {};
             if (typeof word === 'string' && word.trim() && typeof meaning === 'string' && meaning.trim()) {
                 translatedWordsWrite = translatedWordsWrite.then(() => new Promise(resolve => {
-                    chrome.storage.local.get('translatedWords', function (result) {
-                        const translatedWords = Object.assign({}, result.translatedWords || {});
-                        translatedWords[word] = meaning;
-                        chrome.storage.local.set({ translatedWords }, resolve);
+                    chrome.storage.local.get(['translatedWords', 'translatedWordContexts'], function (result) {
+                        const previousWords = result.translatedWords || {};
+                        const previousContexts = result.translatedWordContexts || {};
+                        const translatedWords = Object.fromEntries(
+                            Object.entries(previousWords).map(([savedWord, value]) => [
+                                savedWord,
+                                typeof value === 'string'
+                                    ? { meaning: value, context: previousContexts[savedWord] || '' }
+                                    : {
+                                        meaning: value?.meaning || '',
+                                        context: value?.context || previousContexts[savedWord] || ''
+                                    }
+                            ])
+                        );
+                        translatedWords[word] = {
+                            meaning,
+                            context: typeof context === 'string' && context.trim()
+                                ? context
+                                : translatedWords[word]?.context || ''
+                        };
+                        chrome.storage.local.set({ translatedWords }, function () {
+                            chrome.storage.local.remove('translatedWordContexts', resolve);
+                        });
                     });
                 })).catch(error => console.error('Failed to save translated word:', error));
             }

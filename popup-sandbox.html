@@ -51,8 +51,8 @@
                     <div class="flashcard" :class="{flipped: isFlipped}" @click="flipCard">
                         <span @click.stop style="position: absolute; top: 8px; left: 10px; z-index: 1; color: white; font-size: 12px;">{{ currentCardIndex + 1 }} / {{ flashcards.length }}</span>
                         <div class="flashcard-inner">
-                            <div v-if="flashcardType !== 'translations' || isFlipped" class="flashcard-front">
-                                <div class="flashcard-content">{{ currentCard.front }}</div>
+                            <div v-if="flashcardType !== 'translations' || !isFlipped" class="flashcard-front">
+                                <div class="flashcard-content" :class="{'translation-context': flashcardType === 'translations' && currentCard.context}">{{ flashcardType === 'translations' && currentCard.context ? currentCard.context.split(currentCard.front).join('****') : currentCard.front }}</div>
                                 <div class="flashcard-hint">Click to flip</div>
                             </div>
                             <div v-if="flashcardType !== 'translations' || isFlipped" class="flashcard-back">
@@ -409,6 +409,13 @@
             word-wrap: break-word;
             overflow-y: auto;
             max-height: 100%;
+        }
+
+        .flashcard-content.translation-context {
+            font-size: 16px;
+            line-height: 1.4;
+            font-weight: normal;
+            overflow-wrap: anywhere;
         }
 
         .flashcard-back .flashcard-content {

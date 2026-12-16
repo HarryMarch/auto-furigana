@@ -709,7 +709,8 @@
         "結界": "kết giới; ranh giới hoặc vùng được phong ấn trong tín ngưỡng, truyện giả tưởng",
         "給料": "tiền lương; lương",
         "維持": "sự duy trì; giữ cho trạng thái hoặc hoạt động tiếp tục",
-        "総理": "thủ tướng; cách gọi tắt của 総理大臣"
+        "総理": "thủ tướng; cách gọi tắt của 総理大臣",
+        'なら': 'なら'
     }
 
     // ============== observe ==============
@@ -1204,10 +1205,14 @@
      *
      * Every sentence gets its own queue.
      */
-    function startToastGroup(groupKey) {
+    function startToastGroup(groupKey, captionText) {
 
         // Same sentence -> keep using the existing queue.
-        if (currentToastGroup && currentToastGroup.key === groupKey) {
+        if (
+            currentToastGroup &&
+            currentToastGroup.key === groupKey &&
+            currentToastGroup.captionText === captionText
+        ) {
             return currentToastGroup;
         }
 
@@ -1216,7 +1221,8 @@
 
         currentToastGroup = {
             id: ++toastGroupCounter,
-            key: groupKey
+            key: groupKey,
+            captionText
         };
 
         return currentToastGroup;
@@ -1454,6 +1460,16 @@
         return getFirstLetter(fromCache).toLowerCase() !== getFirstLetter(fromLibrary);
     }
 
+    function getTextWithoutRubyReadings(element) {
+        if (!element) {
+            return '';
+        }
+
+        const clone = element.cloneNode(true);
+        clone.querySelectorAll('rt').forEach(rt => rt.remove());
+        return clone.innerText || '';
+    }
+
     // ============== create ruby ==============
     const specialCases = {
         'た': 'TA',
@@ -1484,6 +1500,7 @@
         if (!parent) {
             return;
         }
+        const captionText = getTextWithoutRubyReadings(parent);
         for (let i = 0, len = tokens.length; i < len; ++i) {
             const token = tokens[i];
             let isCaption = false;
@@ -1548,7 +1565,7 @@
                 if (result && text) {
                     chrome.runtime.sendMessage({
                         type: 'save-translated-word',
-                        content: { word: text, meaning: result }
+                        content: { word: text, meaning: result, context: getTextWithoutRubyReadings(p.parentElement) }
                     })
                 };
             }
@@ -1571,7 +1588,7 @@
                  */
                 const groupKey = captionElement;
 
-                const toastGroup = startToastGroup(groupKey);
+                const toastGroup = startToastGroup(groupKey, captionText);
 
                 // Reserve the original position BEFORE starting translation.
                 const toastIndex = reserveToastSlot(toastGroup);
@@ -1587,7 +1604,7 @@
                 if (nghia) {
                     chrome.runtime.sendMessage({
                         type: 'save-translated-word',
-                        content: { word, meaning: nghia }
+                        content: { word, meaning: nghia, context: toastGroup.captionText }
                     });
                     completeToastSlot(
                         toastIndex,
@@ -1646,7 +1663,7 @@
 
                             chrome.runtime.sendMessage({
                                 type: 'save-translated-word',
-                                content: { word, meaning }
+                                content: { word, meaning, context: toastGroup.captionText }
                             });
 
                             const TOO_LONG = 50;
@@ -1821,9 +1838,8 @@
             if (text.replace('っ', '').length < 2 || COMMON_WORDS.has(text)) {
                 return;
             }
-            const parentText = node.parentElement?.cloneNode(true);
-            parentText?.querySelectorAll('rt').forEach(rt => rt.remove());
-
+            const contextText = getTextWithoutRubyReadings(node.parentElement);
+            
             getYoutubeEmbedVideoInfo();
             let meaning = await googleTranslate('ja', configs['targetLang'] || 'en', text);
             meaning = meaning
@@ -1834,7 +1850,7 @@
                 .replace('đại từ ', '');
             chrome.runtime.sendMessage({
                 type: 'save-translated-word',
-                content: { word: text, meaning }
+                content: { word: text, meaning, context: contextText }
             });
             let kanjiInfo = '';
             text.split('').forEach(char => {
@@ -1842,7 +1858,6 @@
                     kanjiInfo += char + ': ' + kanjiCache[char] + '<br>';
                 }
             });
-            const contextText = parentText?.innerText || '';
             const escapeHtml = value => value.replace(/[&<>"']/g, char => ({
                 '&': '&amp;',
                 '<': '&lt;',
