@@ -167,7 +167,9 @@ chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
             return true;
         case 'save-translated-word': {
             const { word, meaning, context } = message.content || {};
-            if (typeof word === 'string' && word.trim() && typeof meaning === 'string' && meaning.trim()) {
+            const normalizedWord = typeof word === 'string' ? word.trim() : '';
+            const normalizedContext = typeof context === 'string' ? context.trim() : '';
+            if (normalizedWord && typeof meaning === 'string' && meaning.trim() && normalizedContext !== normalizedWord) {
                 translatedWordsWrite = translatedWordsWrite.then(() => new Promise(resolve => {
                     chrome.storage.local.get(['translatedWords', 'translatedWordContexts'], function (result) {
                         const previousWords = result.translatedWords || {};
@@ -183,11 +185,11 @@ chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
                                     }
                             ])
                         );
-                        translatedWords[word] = {
+                        translatedWords[normalizedWord] = {
                             meaning,
                             context: typeof context === 'string' && context.trim()
                                 ? context
-                                : translatedWords[word]?.context || ''
+                                : translatedWords[normalizedWord]?.context || ''
                         };
                         chrome.storage.local.set({ translatedWords }, function () {
                             chrome.storage.local.remove('translatedWordContexts', resolve);
