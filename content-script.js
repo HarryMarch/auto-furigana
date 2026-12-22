@@ -39,7 +39,7 @@
         '考える', '考え', 'やめ', 'なぜ', 'どうして', 'いい', 'かっ', 'けっ', 'いつも', '迷惑', 'さらに', '現在', 'お前', 'お母さん', 'お父さん', 'お茶', 'お話', 'コーヒー', 'タイプ', 'タイマー', 'テレビ', '大き', '大きい', '大きく', '多い', '多く', '女の子', '姉さん', '姉ちゃん', '守る', '守っ', '彼氏', '知っ', '知り', '知る', '知ら', '社会', '立っ', '立た', '立ち', '笑え', '笑い声', '管理', '終わる', '終わっ', '続ける', '続け', '若い', '近く', '飲む', '飲み物', '飲みもの', '飲み', '頑張っ', '間違い', '間違っ', '長く', '野郎', '雰囲気',
         '質問', '二つ', 'これから', 'すぐ', '信じ', '覚える', 'ご飯', '頑張り', 'なんで', '自己', 'もしかして', '分から',
         'お腹', '終わり', '頑張れ', '頑張ら', 'よっ', 'もっと', 'はね', '使う', 'ならん', 'おら', 'ください', 'かっこいい',
-        'ぜひ', 'わかり', '内容', '読ん', '疲れ', '好き', '違う', 'しよ', '初めて', 'お金', 'こん', 'とても', 'れれ', '～！', 
+        'ぜひ', 'わかり', '内容', '読ん', '疲れ', '好き', '違う', 'しよ', '初めて', 'お金', 'こん', 'とても', 'れれ', '～！',
         'いろいろ', 'いえ', 'まず', '皆さん', 'ちゃん', 'OK', 'よろしく', '日本語', 'うっ', '食べ物', 'ああ', '日本人', '白い', '能力', 'オカルン', 'アイラ', 'ジブン', 'チーズ', '入っ', '帰り', '帰る', '帰ろ', '戻る', '戻ろ', '寒い', '新しい', '歌手', '死ん', '難しい', '面白い', '君たち', '安い', '悪い', '早く', '申し訳', 'きれい', '会う', '泥棒', 'いっ', 'おっ', 'みんな', 'もう一度', 'ゲスト', 'スタート', '大好き', '奥さん', '始まっ', '忘れる', '欲しい', '行け', '長い', '願い', 'ＡＩ', '黒い', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '']);
 
     const BLACK_LISTED_WORDS = new Set([
@@ -867,7 +867,7 @@
         'なり': '',
         'みたい': '',
         'られる': '',
-        'れる' : '',
+        'れる': '',
         'つもり': '',
         'ところ': '',
         'とりあえず': '',
@@ -1003,6 +1003,15 @@
                     transform: translateY(-10px);
                 }
             }
+
+            .chrome-ext-furigana-meaning {
+                display: block;
+                margin-top: 0.12em;
+                font-size: 0.58em;
+                font-weight: 600;
+                line-height: 1.05;
+                white-space: nowrap;
+            }
             
             div.lln-vertical-view-sub.lln-sentence-wrap.lln-with-play-btn.odd.lln-bigger-item-font.in-scroll.active {
                 background-color: yellowgreen !important;
@@ -1030,9 +1039,19 @@
                 display: none !important;
             }
 
-            [class^="css-"][class*="--DivVideoClosedCaption"] > ruby {
-                font-size: 8px !important;
+            [class^="css-"][class*="--DivVideoClosedCaption"] ruby {
+                font-size: 0px !important;
                 color: beige;
+            }
+
+            [class^="css-"][class*="--DivVideoClosedCaption"] ruby > rt {
+                font-size: 3rem !important;
+                color: beige !important;
+            }
+
+            [class^="css-"][class*="--DivVideoClosedCaption"] ruby > rt > span {
+                font-size: 0.8rem !important;
+                color: beige !important;
             }
 
             .subtitle-transcription {
@@ -1041,10 +1060,6 @@
 
             .subtitle-transcription rt {
                 font-size: 2rem !important;
-            }
-
-            [class^="css-"][class*="--DivVideoClosedCaption"] > ruby > rt {
-                font-size: 3rem !important;
             }
             
             .subtitles > .text.sub-style-outline ruby {
@@ -1591,6 +1606,7 @@
     // ============== scan document ==============
     const captionClassNames = [
         'DivVideoClosedCaption',
+        'SpanVideoClosedCaptionLine',
         'ytp-caption-segment',
         'sub-text px-px border-b-2 border-primary'
     ];
@@ -1639,6 +1655,37 @@
         const clone = element.cloneNode(true);
         clone.querySelectorAll('rt').forEach(rt => rt.remove());
         return clone.innerText || '';
+    }
+
+    function setRubyMeaning(rubyElement, meaning) {
+        if (!rubyElement || typeof meaning !== 'string') {
+            return;
+        }
+        if (rubyElement.closest?.('.toast')) {
+            return;
+        }
+
+        const cleanMeaning = meaning.trim().replace('<br>', ' | ');
+        if (!cleanMeaning) {
+            return;
+        }
+
+        const rt = rubyElement.querySelector('rt');
+        if (!rt) {
+            return;
+        }
+
+        let meaningLine = rt.querySelector('.chrome-ext-furigana-meaning');
+
+        if (!meaningLine) {
+            meaningLine = document.createElement('span');
+            meaningLine.className = 'chrome-ext-furigana-meaning';
+            rt.appendChild(meaningLine);
+        }
+
+        rt.querySelectorAll(':scope > br').forEach(br => br.remove());
+
+        meaningLine.textContent = cleanMeaning;
     }
 
     // ============== create ruby ==============
@@ -1740,6 +1787,9 @@
                     })
                 };
             }
+            const word = token.surface_form;
+            let rubyMeaning = KANJIS[word] || '';
+            let rubyElement = null;
             if (willShowToast) {
 
                 /*
@@ -1764,7 +1814,6 @@
                 // Reserve the original position BEFORE starting translation.
                 const toastIndex = reserveToastSlot(toastGroup);
 
-                const word = token.surface_form;
                 const targetLang = isWhiteListedNoun && !isKatakana(word) ? 'vi' : 'en';
 
                 const pronunciation = token.pronunciation
@@ -1772,6 +1821,7 @@
                     : '';
 
                 const nghia = KANJIS[word];
+                rubyMeaning = nghia;
                 if (nghia) {
                     chrome.runtime.sendMessage({
                         type: 'save-translated-word',
@@ -1830,7 +1880,9 @@
                                 .replace('danh từ ', '')
                                 .replace('trạng từ ', '')
                                 .replace('động từ ', '')
-                                .replace('đại từ ', '');
+                                .replace('đại từ ', '')
+                                .replace('giới từ ', '')
+                                .replace('cụm từ ', '');
 
                             chrome.runtime.sendMessage({
                                 type: 'save-translated-word',
@@ -1841,6 +1893,11 @@
 
                             if (meaning.length > TOO_LONG) {
                                 meaning = meaning.substring(0, TOO_LONG) + '...';
+                            }
+
+                            rubyMeaning = meaning;
+                            if (rubyElement) {
+                                setRubyMeaning(rubyElement, rubyMeaning);
                             }
 
                             completeToastSlot(
@@ -1892,6 +1949,8 @@
                     rt.textContent = baseCase;
                 }
                 dom.appendChild(rt);
+                rubyElement = dom;
+                setRubyMeaning(dom, rubyMeaning);
             } else {
                 dom = document.createTextNode(token.surface_form);
             }
@@ -2010,7 +2069,7 @@
                 return;
             }
             const contextText = getTextWithoutRubyReadings(node.parentElement);
-            
+
             getYoutubeEmbedVideoInfo();
             let meaning = await googleTranslate('ja', configs['targetLang'] || 'en', text);
             meaning = meaning
@@ -2018,7 +2077,9 @@
                 .replace('danh từ ', '')
                 .replace('trạng từ ', '')
                 .replace('động từ ', '')
-                .replace('đại từ ', '');
+                .replace('đại từ ', '')
+                .replace('giới từ ', '')
+                .replace('cụm từ ', '');
             chrome.runtime.sendMessage({
                 type: 'save-translated-word',
                 content: { word: text, meaning, context: contextText }
