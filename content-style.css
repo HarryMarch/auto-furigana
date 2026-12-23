@@ -2,6 +2,9 @@ ruby.chrome-ext-furigana rt {
     user-select: none;
     opacity: .8;
     font-size: max(50%, 12px);
+}
+
+.chrome-ext-furigana-rt-for-meaning {
     display: inline-flex !important;
     flex-direction: column;
     align-items: center;
