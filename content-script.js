@@ -190,11 +190,12 @@
             }
 
             [data-e2e="anchoring-playback-chrome"] {
-                order: -1 !important;
+                position: absolute !important;
+                top: 100px !important;
             }
 
             [data-testid="video-closed-caption"] {
-                max-width: 100% !important;
+                max-width: 120% !important;
                 width: max-content !important;
             }
 
