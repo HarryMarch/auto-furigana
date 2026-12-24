@@ -189,9 +189,13 @@
                 top: 500px !important;
             }
 
+            [data-e2e="anchoring-playback-chrome"] {
+                order: -1 !important;
+            }
+
             [data-testid="video-closed-caption"] {
                 max-width: 100% !important;
-                width: fit-content !important;
+                width: max-content !important;
             }
 
             [data-e2e="video-closed-caption"] ~ * {
