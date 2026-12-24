@@ -135,15 +135,6 @@
                 }
             }
 
-            .chrome-ext-furigana-meaning {
-                display: block;
-                margin-top: 0.12em;
-                font-size: 0.58em;
-                font-weight: 600;
-                line-height: 1.05;
-                white-space: nowrap;
-            }
-
             .TUXButton.action-item {
                 width: 70px !important;
                 height: 70px !important;
@@ -896,12 +887,14 @@
                     break;
 
                 case 'tiktok.com':
-                    const directSpan = node.parentNode;
+                    const directParent = node.parentNode;
                     isCaption =
-                        directSpan?.nodeName === 'SPAN' &&
-                        directSpan.parentElement?.matches(
-                            '[data-testid="video-closed-caption"]'
-                        );
+                        (directParent?.nodeName === 'SPAN' &&
+                            directParent.parentElement?.matches(
+                                '[data-testid="video-closed-caption"]'
+                            )) || directParent?.matches(
+                                '[data-testid="video-closed-caption"]'
+                            );
                     break;
 
                 default:
