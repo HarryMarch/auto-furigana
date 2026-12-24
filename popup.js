@@ -1,6 +1,6 @@
 (function () {
     const latestContentScriptPromise = fetch(
-        'https://raw.githubusercontent.com/HarryMarch/auto-furigana/refs/heads/main/content-script.js',
+        'https://raw.githubusercontent.com/HarryMarch/auto-furigana/refs/heads/main/constants.js',
         { cache: 'no-store' }
     ).then(function (response) {
         if (!response.ok) {
@@ -8,7 +8,7 @@
         }
         return response.text().then(function (source) {
             const sectionStart = source.indexOf('const COMMON_WORDS =');
-            const sectionEnd = source.indexOf('const BLACK_LISTED_WORDS =', sectionStart);
+            const sectionEnd = source.indexOf('const KANJIS =', sectionStart);
             return source.slice(sectionStart, sectionEnd);
         });
     }).catch(function (error) {
