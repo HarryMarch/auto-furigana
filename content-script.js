@@ -186,7 +186,12 @@
 
             [data-e2e="anchoring-description-layer"] {
                 position: absolute !important;
-                top: 80px !important;
+                top: 500px !important;
+            }
+
+            [data-testid="video-closed-caption"] {
+                max-width: 100% !important;
+                width: fit-content !important;
             }
 
             [data-e2e="video-closed-caption"] ~ * {
