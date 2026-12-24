@@ -63,6 +63,7 @@
     let tokenizer = null;
 
     // ============== init ==============
+    const hostname = location.hostname.replace(/^www\./, '');
     async function init() {
         const configs = await new Promise(function (resolve) {
             chrome.storage.sync.get(resolve);
@@ -144,8 +145,8 @@
             }
 
             .TUXButton.action-item {
-                width: 60px !important;
-                height: 60px !important;
+                width: 70px !important;
+                height: 70px !important;
             }
             
             div.lln-vertical-view-sub.lln-sentence-wrap.lln-with-play-btn.odd.lln-bigger-item-font.in-scroll.active {
@@ -174,19 +175,31 @@
                 display: none !important;
             }
 
-            [class^="css-"][class*="--DivVideoClosedCaption"] ruby {
+            [class^="css-"][class*="--DivVideoClosedCaption"] ruby,
+            [data-e2e="video-closed-caption"] ruby {
                 font-size: 0px !important;
                 color: beige;
             }
 
-            [class^="css-"][class*="--DivVideoClosedCaption"] ruby > rt {
+            [class^="css-"][class*="--DivVideoClosedCaption"] ruby > rt,
+            [data-e2e="video-closed-caption"] ruby > rt {
                 font-size: 3rem !important;
                 color: beige !important;
             }
 
-            [class^="css-"][class*="--DivVideoClosedCaption"] ruby > rt > span {
+            [class^="css-"][class*="--DivVideoClosedCaption"] ruby > rt > span,
+            [data-e2e="video-closed-caption"] ruby > rt > span {
                 font-size: 0.8rem !important;
                 color: beige !important;
+            }
+
+            [data-e2e="video-closed-caption"] ~ * {
+                visibility: hidden;
+            }
+
+            [data-tux-color-scheme="dark"]::before,
+            [data-tux-color-scheme="dark"]::after {
+                background: none !important;
             }
 
             .subtitle-transcription {
@@ -290,8 +303,14 @@
                 display: none !important;
             }
 
-            div[data-e2e="sponsored-tag"] {
+            div[data-e2e="sponsored-tag"],
+            .skylight-active {
                 display: none !important;
+            }
+
+            [data-key-interaction="video_card"] {
+                display: flex;
+                flex-direction: column-reverse;
             }
 
             .live-room-container [data-e2e="public-screen-container"] {
@@ -334,7 +353,7 @@
             }
         `;
         document.head.appendChild(style);
-        if (window.location.hostname.includes("tiktok.com")) {
+        if (hostname.includes("tiktok.com")) {
             const url = new URL(window.location.href);
             if (url.searchParams.get("lang") !== "ja") {
                 url.searchParams.set("lang", "ja");
@@ -738,7 +757,7 @@
         const chineseNum = matchChinese ? matchChinese.length : 0;
         isPageChinese = chineseNum && (kanaNum / chineseNum < 0.02);
     }
-    if (window.location.hostname.includes('youtube.com') || window.location.hostname.includes('tiktok.com') || window.location.hostname.includes('corodomo.com') || window.location.hostname.includes('videos.com')) {
+    if (hostname.includes('youtube.com') || hostname.includes('tiktok.com') || hostname.includes('corodomo.com') || hostname.includes('videos.com')) {
         isPageChinese = false;
     }
 
@@ -862,17 +881,37 @@
         for (let i = 0, len = tokens.length; i < len; ++i) {
             const token = tokens[i];
             let isCaption = false;
-            if (window.location.hostname.includes('netflix.com')) {
-                isCaption = node.parentNode?.matches?.('.player-timedtext-text-container > span > span') || false;
-            } else if (window.location.hostname.includes('videos.com')) {
-                const parentNode = node.parentNode;
-                if (parentNode) {
-                    if (parentNode.parentNode?.classList?.value === 'text sub-style-outline' && parentNode.nodeName === 'SPAN') {
-                        isCaption = true;
-                    }
-                }
-            } else {
-                isCaption = node.parentNode && node.parentNode.className && captionClassNames.some(cls => node.parentNode.className.includes(cls));
+            switch (hostname) {
+                case 'netflix.com':
+                    isCaption = node.parentNode?.matches?.(
+                        '.player-timedtext-text-container > span > span'
+                    ) || false;
+                    break;
+
+                case 'videos.com':
+                    const parentNode = node.parentNode;
+                    isCaption =
+                        parentNode?.nodeName === 'SPAN' &&
+                        parentNode.parentNode?.classList?.value === 'text sub-style-outline';
+                    break;
+
+                case 'tiktok.com':
+                    const directSpan = node.parentNode;
+                    isCaption =
+                        directSpan?.nodeName === 'SPAN' &&
+                        directSpan.parentElement?.matches(
+                            '[data-testid="video-closed-caption"]'
+                        );
+                    break;
+
+                default:
+                    isCaption =
+                        node.parentNode &&
+                        node.parentNode.className &&
+                        captionClassNames.some(cls =>
+                            node.parentNode.className.includes(cls)
+                        );
+                    break;
             }
 
             const isSpecialCase = (node.parentNode || {}).className === 'mt-2 text-xl font-bold leading-tight text-gray-800 dark:text-white';
