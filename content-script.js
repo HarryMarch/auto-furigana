@@ -184,6 +184,11 @@
                 color: beige !important;
             }
 
+            [data-e2e="anchoring-description-layer"] {
+                position: absolute !important;
+                top: 80px !important;
+            }
+
             [data-e2e="video-closed-caption"] ~ * {
                 visibility: hidden;
             }
