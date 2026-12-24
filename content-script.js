@@ -142,6 +142,11 @@
                 line-height: 1.05;
                 white-space: nowrap;
             }
+
+            .TUXButton.action-item {
+                width: 60px !important;
+                height: 60px !important;
+            }
             
             div.lln-vertical-view-sub.lln-sentence-wrap.lln-with-play-btn.odd.lln-bigger-item-font.in-scroll.active {
                 background-color: yellowgreen !important;
