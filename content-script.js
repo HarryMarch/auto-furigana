@@ -194,9 +194,10 @@
                 top: 100px !important;
             }
 
-            [data-testid="video-closed-caption"] {
+            [data-testid="video-closed-caption"]:has(> rt) {
                 max-width: 120% !important;
                 width: max-content !important;
+                background: #ffffffc9 !important;
             }
 
             [data-e2e="video-closed-caption"] ~ * {
