@@ -823,7 +823,7 @@
     }
 
     function setRubyMeaning(rubyElement, meaning) {
-        if (!rubyElement || typeof meaning !== 'string') {
+        if (!rubyElement || typeof meaning !== 'string' || !meaning) {
             return;
         }
         if (rubyElement.closest?.('.toast')) {
