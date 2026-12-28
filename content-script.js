@@ -865,12 +865,18 @@
         'さ': 'SA',
     }
     const specialCaseKeys = Object.keys(specialCases);
+    function isEnglishWord(text) {
+        return /^[A-Za-z][A-Za-z0-9]*$/.test(text.trim());
+    }
     async function createRuby(node) {
         const text = node.nodeValue;
         if (!(
             isPageChinese && includesKana(text) // prevent treating chinese as japanese kanji
             || !isPageChinese && includesJapanese(text)
         )) {
+            return;
+        }
+        if (isEnglishWord(text)) {
             return;
         }
         const tokens = tokenizer.tokenize(text);
