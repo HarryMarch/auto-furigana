@@ -771,6 +771,7 @@
     // ============== scan document ==============
     const captionClassNames = [
         'DivVideoClosedCaption',
+        'plyr__caption', // javmit
         'SpanVideoClosedCaptionLine',
         'ytp-caption-segment',
         'sub-text px-px border-b-2 border-primary'
@@ -939,8 +940,9 @@
             const isAdjective = token.pos === "形容詞" && token.surface_form.length >= 2 && kanjiRegexp.test(token.surface_form[0]);
             const isVerb = token.pos === "動詞";
             const isValid = (isWhiteListedNoun
-                || isAdverb || isVerb || isAdjective) && !COMMON_WORDS.has(token.surface_form) && Number.isNaN(Number(token.surface_form)) && token.surface_form.length >= 2 && token.surface_form.length <= 15;
+                || isAdverb || isVerb || isAdjective || token.pos === "接続詞") && !COMMON_WORDS.has(token.surface_form) && Number.isNaN(Number(token.surface_form)) && token.surface_form.length >= 2 && token.surface_form.length <= 15;
             const willShowToast = isCaption && isValid;
+            (COMMON_WORDS.has(token.surface_form) && includesJapanese(pitchAccentCache[token.surface_form])) && console.log('@@@ a', token.surface_form, pitchAccentCache[token.surface_form]);
             const highlightClass = isVerb ? 'error' : highlightClasses[Math.floor(Math.random() * highlightClasses.length)];
             if (isSpecialCase && isValid) {
                 const target = document.querySelector(
@@ -1075,7 +1077,11 @@
                                 .replace('động từ ', '')
                                 .replace('đại từ ', '')
                                 .replace('giới từ ', '')
-                                .replace('cụm từ ', '');
+                                .replace('cụm từ ', '')
+                                .replace('mạo từ ', '')
+                                .replace('liên từ ', '')
+                                .replace('thán từ ', '')
+                                .replace('tiểu từ ', '');
 
                             chrome.runtime.sendMessage({
                                 type: 'save-translated-word',
@@ -1272,7 +1278,11 @@
                 .replace('động từ ', '')
                 .replace('đại từ ', '')
                 .replace('giới từ ', '')
-                .replace('cụm từ ', '');
+                .replace('cụm từ ', '')
+                .replace('mạo từ ', '')
+                .replace('liên từ ', '')
+                .replace('thán từ ', '')
+                .replace('tiểu từ ', '');
             chrome.runtime.sendMessage({
                 type: 'save-translated-word',
                 content: { word: text, meaning, context: contextText }

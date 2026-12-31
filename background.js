@@ -1,3 +1,5 @@
+importScripts('constants.js');
+
 function setIcon(active) {
     chrome.action.setIcon({ path: active ? 'icon.png' : 'icon-inactive.png' });
 }
@@ -169,7 +171,7 @@ chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
             const { word, meaning, context } = message.content || {};
             const normalizedWord = typeof word === 'string' ? word.trim() : '';
             const normalizedContext = typeof context === 'string' ? context.trim() : '';
-            if (normalizedWord && typeof meaning === 'string' && meaning.trim() && normalizedContext !== normalizedWord) {
+            if (!COMMON_WORDS.has(normalizedWord) && normalizedWord && typeof meaning === 'string' && meaning.trim() && normalizedContext !== normalizedWord) {
                 translatedWordsWrite = translatedWordsWrite.then(() => new Promise(resolve => {
                     chrome.storage.local.get(['translatedWords', 'translatedWordContexts'], function (result) {
                         const previousWords = result.translatedWords || {};

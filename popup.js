@@ -8,7 +8,7 @@
         }
         return response.text().then(function (source) {
             const sectionStart = source.indexOf('const COMMON_WORDS =');
-            const sectionEnd = source.indexOf('const KANJIS =', sectionStart);
+            const sectionEnd = source.indexOf('const NOUNS =', sectionStart);
             return source.slice(sectionStart, sectionEnd);
         });
     }).catch(function (error) {
@@ -218,7 +218,14 @@
                         postMessage('export-translated-words-result', words);
                         return;
                     }
-                    const lines = words.map(word => `${word};${pitchAccents[word] || ''}`);
+                    const lines = words.map(word => {
+                        const translation = translations[word];
+                        const meaning = typeof translation === 'string'
+                            ? translation
+                            : (translation?.meaning || '');
+                        const pitchAccent = pitchAccents[word] || '---';
+                        return `${word};${pitchAccent};${meaning}`;
+                    });
                     const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
                     try {
                         const objUrl = URL.createObjectURL(blob);
